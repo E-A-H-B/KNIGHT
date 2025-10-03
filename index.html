@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight - El Vacío Te Llama</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&family=Cinzel:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            font-family: 'Cinzel', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="1" fill="%23ffffff" opacity="0.1"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="40" r="0.5" fill="%23ffffff" opacity="0.15"><animate attributeName="opacity" values="0.15;0.4;0.15" dur="4s" repeatCount="indefinite"/></circle><circle cx="40" cy="80" r="0.8" fill="%23ffffff" opacity="0.2"><animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite"/></circle></svg>') repeat;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #4a90e2;
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(-10px) rotate(240deg); }
+        }
+        
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(26,26,46,0.8) 100%);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 3px solid #4a90e2;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(74, 144, 226, 0.3);
+        }
+        
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #4a90e2;
+            text-shadow: 0 0 20px #4a90e2, 0 0 40px #4a90e2, 0 0 60px #4a90e2;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #4a90e2, 0 0 30px #4a90e2, 0 0 40px #4a90e2; }
+            to { text-shadow: 0 0 30px #4a90e2, 0 0 40px #4a90e2, 0 0 50px #4a90e2; }
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+        
+        nav {
+            background: rgba(0,0,0,0.8);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #333;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        nav a:hover, nav a.active {
+            color: #4a90e2;
+            border-color: #4a90e2;
+            background: rgba(74, 144, 226, 0.1);
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .search-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,46,0.6) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.2);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.7);
+            color: #e0e0e0;
+            transition: all 0.3s ease;
+            min-width: 300px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 15px rgba(74, 144, 226, 0.4);
+        }
+        
+        .filter-select {
+            padding: 1rem;
+            font-size: 1rem;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.7);
+            color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .content-card {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(26,26,46,0.7) 100%);
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(74, 144, 226, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+        
+        .content-card:hover::before {
+            opacity: 1;
+            animation: shine 1.5s ease-in-out;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #4a90e2;
+            box-shadow: 0 20px 40px rgba(74, 144, 226, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a90e2, #74b9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4a90e2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-category {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* MODIFICACIÓN CSS PARA SOPORTE DE IMAGEN REAL */
+        .card-image-container {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            background: #2c3e50;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-image-actual {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+        }
+
+        .content-card:hover .card-image-actual {
+            transform: scale(1.05);
+        }
+        /* Fin de las modificaciones CSS */
+        
+        .card-content {
+            color: #d0d0d0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .expanded-content {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #333;
+        }
+        
+        .expanded-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.3rem;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(26,26,46,0.7) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 2px solid #4a90e2;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4a90e2;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #b0b0b0;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        footer {
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(10,10,15,1) 100%);
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 3px solid #4a90e2;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-title {
+            font-size: 2rem;
+            color: #4a90e2;
+            margin-bottom: 1rem;
+            font-family: 'Creepster', cursive;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                min-width: 100%;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+    
+    <header>
+        <h1 class="title">HOLLOW KNIGHT</h1>
+        <p class="subtitle">Desciende a las profundidades de Hallownest</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link active" data-section="all">Inicio</a></li>
+            <li><a href="#" class="nav-link" data-section="personajes">Personajes</a></li>
+            <li><a href="#" class="nav-link" data-section="areas">Áreas</a></li>
+            <li><a href="#" class="nav-link" data-section="objetos">Objetos</a></li>
+            <li><a href="#" class="nav-link" data-section="jefes">Jefes ⚔️</a></li>
+            <li><a href="#" class="nav-link" data-section="lore">Lore</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="search-section">
+            <h2 style="margin-bottom: 1.5rem; text-align: center; color: #4a90e2;">🔍 Explorar Hallownest</h2>
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Buscar personajes, áreas, objetos...">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="all">Todas las categorías</option>
+                    <option value="personajes">Personajes</option>
+                    <option value="areas">Áreas</option>
+                    <option value="objetos">Objetos</option>
+                    <option value="jefes">Jefes Únicos</option>
+                    <option value="lore">Lore</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="stats-section">
+            <h2 style="margin-bottom: 2rem; color: #4a90e2;">⚡ Estadísticas del Reino</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">47</span>
+                    <div class="stat-label">Jefes Únicos</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15</span>
+                    <div class="stat-label">Áreas Principales</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">240</span>
+                    <div class="stat-label">Salas Totales</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">164</span>
+                    <div class="stat-label">Objetos Únicos</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-grid" id="contentGrid">
+            </div>
+        
+        <div class="no-results hidden" id="noResults">
+            <p>🌑 No se encontraron resultados en las profundidades...</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title">El Vacío Te Aguarda</h3>
+            <p style="color: #b0b0b0; line-height: 1.6;">
+                Sumérgete en el misterioso mundo de Hallownest, donde cada sombra cuenta una historia 
+                y cada batalla forja tu destino. Desarrollado por Team Cherry, Hollow Knight es una 
+                obra maestra del género metroidvania que te mantendrá explorando durante horas.
+            </p>
+            <p style="color: #666; margin-top: 2rem;">
+                © 2024 - Página creada con HTML, CSS y JavaScript | Inspirado en Hollow Knight de Team Cherry
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // BASE DE DATOS ORIGINAL Y AÑADIDA
+        const gameData = [
+            // --- Elementos Originales ---
+            {
+                id: 1,
+                title: "The Knight",
+                category: "personajes",
+                icon: "⚔️",
+                image: "images/protagonistasilencioso.jpg",
+                description: "El protagonista silencioso de Hollow Knight. Un pequeño caballero que desciende a Hallownest en busca de secretos.",
+                expandedContent: "The Knight es un recipiente creado para contener la Infección que plagaba Hallownest. Sin memoria ni voz, porta la antigua Nail y tiene la capacidad única de absorber la esencia de sus enemigos. Su origen está ligado al Pale King y su plan para salvar el reino.",
+                tags: ["protagonista", "recipiente", "caballero"],
+                isBoss: false 
+            },
+            {
+                id: 2,
+                title: "Hornet",
+                category: "personajes",
+                icon: "🕷️",
+                image: "images/princesaprotectora.jpg",
+                description: "La hija del Pale King y Herrah the Beast. Protectora de Hallownest y rival inicial del Knight.",
+                expandedContent: "Hornet es una figura compleja que actúa como guardiana de los secretos de Hallownest. Armada con su aguja y habilidades acrobáticas, pone a prueba al Knight en múltiples ocasiones. Su historia está profundamente entrelazada con el destino del reino y el plan del Pale King.",
+                tags: ["princesa", "guardiana", "araña", "jefe"],
+                isBoss: true
+            },
+            {
+                id: 3,
+                title: "Dirtmouth",
+                category: "areas",
+                icon: "🏚️",
+                image: "images/puebloabandonado.png",
+                description: "El último asentamiento de Hallownest, donde pocos habitantes permanecen en el borde del reino olvidado.",
+                expandedContent: "Dirtmouth sirve como el punto de entrada principal a Hallownest. Una vez fue un próspero pueblo minero, pero ahora solo quedan unos pocos residentes: Elderbug, Sly, Iselda, y ocasionalmente otros viajeros. Es aquí donde el Knight puede descansar, mejorar su equipo y escuchar rumores sobre las profundidades.",
+                tags: ["pueblo", "superficie", "comercio", "descanso"],
+                isBoss: false
+            },
+            {
+                id: 4,
+                title: "City of Tears",
+                category: "areas",
+                icon: "🌧️",
+                image: "images/ciudaddelagrimas.jpeg",
+                description: "La antigua capital de Hallownest, ahora sumergida en lluvia eterna y habitada por sombras del pasado.",
+                expandedContent: "La City of Tears fue el corazón de la civilización de Hallownest. Sus elegantes arquitecturas victorianas ahora están empapadas por una lluvia interminable que cae desde las cavernas superiores. Aquí residían las élites del reino, y aún se pueden encontrar los Soul Sanctum, el Watcher's Spire, y los restos de la grandeza perdida.",
+                tags: ["capital", "lluvia", "elegante", "ruinas"],
+                isBoss: false
+            },
+            {
+                id: 5,
+                title: "Dash",
+                category: "objetos",
+                icon: "💨",
+                image: "images/dashs.webp",
+                description: "Una habilidad fundamental que permite al Knight deslizarse rápidamente a través del aire.",
+                expandedContent: "El Dash es una de las habilidades de movimiento más importantes en Hollow Knight. Permite al jugador atravesar vacíos, esquivar ataques enemigos y acceder a nuevas áreas. Se obtiene en los Ancestral Mounds y es esencial para la progresión del juego. Puede ser mejorado con el Shadow Dash en el Abyss.",
+                tags: ["habilidad", "movimiento", "esencial", "mejora"],
+                isBoss: false
+            },
+            {
+                id: 6,
+                title: "Vengeful Spirit",
+                category: "objetos",
+                icon: "👻",
+                image: "images/vengafulspirit.jpeg",
+                description: "El primer hechizo que obtiene el Knight, lanza un proyectil de alma que atraviesa enemigos.",
+                expandedContent: "Vengeful Spirit es un hechizo fundamental que consume SOUL para lanzar un proyectil fantasmal. Es especialmente útil para atacar enemigos a distancia y puede ser mejorado a Shade Soul en el Soul Sanctum. Su versatilidad lo convierte en una herramienta indispensable tanto para combate como para exploración.",
+                tags: ["hechizo", "proyectil", "soul", "combate"],
+                isBoss: false
+            },
+            {
+                id: 7,
+                title: "The Infection",
+                category: "lore",
+                icon: "🦠",
+                image: "images/lainfeccion.webp",
+                description: "Una misteriosa plaga que corrompe las mentes y cuerpos de los habitantes de Hallownest.",
+                expandedContent: "La Infección es una plaga de origen desconocido que comenzó a extenderse por Hallownest, convirtiendo a sus habitantes en criaturas agresivas y sin mente. El Pale King intentó contenerla creando los Vessels, recipientes puros que podrían absorber y contener la plaga. El plan falló, y la Infección se extendió, llevando al reino a su caída.",
+                tags: ["plaga", "corrupción", "misterio", "caída"],
+                isBoss: false
+            },
+            {
+                id: 8,
+                title: "The Pale King",
+                category: "lore",
+                icon: "👑",
+                image: "images/reypalido.avif",
+                description: "El antiguo monarca de Hallownest que intentó salvar su reino de la Infección.",
+                expandedContent: "El Pale King fue el gobernante supremo de Hallownest, un ser poderoso que trajo civilización y luz al reino. Desesperado por detener la Infección, concibió el plan de crear Vessels perfectos. Su obsesión por la perfección y su plan fallido llevaron tanto a su propia ruina como a la del reino que juró proteger.",
+                tags: ["rey", "monarca", "vessels", "sacrificio"],
+                isBoss: false
+            },
+            {
+                id: 9,
+                title: "Mantis Lords",
+                category: "personajes",
+                icon: "🦂",
+                image: "images/senoresmantis.jpg",
+                description: "Los orgullosos líderes de la tribu Mantis que mantuvieron su honor incluso durante la caída de Hallownest.",
+                expandedContent: "Los Mantis Lords son los líderes respetados de la tribu Mantis Village. A diferencia de muchos otros habitantes de Hallownest, resistieron la Infección manteniendo su honor guerrero intacto. Desafían al Knight en un combate honorable, y al ser derrotados, reconocen su fuerza y le otorgan paso libre por sus dominios.",
+                tags: ["jefes", "honor", "tribu", "guerreros"],
+                isBoss: true
+            },
+            {
+                id: 10,
+                title: "Crystal Heart",
+                category: "objetos",
+                icon: "💎",
+                image: "images/cristalheartjpg.jpg",
+                description: "Una poderosa habilidad que permite al Knight volar a través de los cristales con velocidad supersónica.",
+                expandedContent: "El Crystal Heart se encuentra en Crystal Peak y otorga al Knight la habilidad de lanzarse como un proyectil a través del aire. Esta habilidad es crucial para acceder a áreas previamente inaccesibles y para travesías de larga distancia. La velocidad y el momentum que proporciona lo convierten en una herramienta tanto de exploración como de escape.",
+                tags: ["habilidad", "vuelo", "cristales", "velocidad"],
+                isBoss: false
+            },
+            {
+                id: 11,
+                title: "The Abyss",
+                category: "areas",
+                icon: "🕳️",
+                image: "images/abismo.png",
+                description: "Las profundidades más oscuras de Hallownest, donde nacieron los Vessels y donde habita la más pura oscuridad.",
+                expandedContent: "The Abyss es el lugar más profundo y oscuro de todo Hallownest. Aquí es donde el Pale King y la White Lady crearon miles de Vessels en su intento de encontrar un recipiente puro. El lugar está lleno de los restos de intentos fallidos, y es donde el Knight puede encontrar su verdadera naturaleza y obtener el poder del Void.",
+                tags: ["abismo", "vessels", "oscuridad", "origen"],
+                isBoss: false
+            },
+            {
+                id: 12,
+                title: "Dream Nail",
+                category: "objetos",
+                icon: "🌙",
+                image: "images/onirico.webp",
+                description: "Una espada mística que permite al Knight acceder a los pensamientos y sueños de otros seres.",
+                expandedContent: "El Dream Nail es un artefacto sagrado de los Moth Tribe que permite acceder al reino de los sueños. Con esta herramienta, el Knight puede leer pensamientos, acceder a boss fights secretos, y descubrir secretos ocultos en toda Hallownest. Es esencial para completar la historia completa del juego y acceder al verdadero final.",
+                tags: ["espada", "sueños", "secretos", "moth"],
+                isBoss: false
+            },
+            {
+                id: 13,
+                title: "False Knight",
+                category: "personajes",
+                icon: "🛡️",
+                image: "images/falsocaballero.webp",
+                description: "El primer jefe del juego, un maggot que robó la armadura de un gran caballero.",
+                expandedContent: "El False Knight es el jefe de Greenpath que debe ser derrotado para obtener el Mothwing Cloak (Dash). Aunque es lento, sus ataques de mazo pueden ser difíciles de esquivar para los jugadores nuevos. Representa uno de los primeros desafíos del reino.",
+                tags: ["jefe", "básico", "maggot"],
+                isBoss: true
+            },
+            
+            // --- 10 Jefes Principales Añadidos (ID 14 a 23) ---
+            {
+                id: 14,
+                title: "Soul Master",
+                category: "personajes",
+                icon: "🧙",
+                image: "images/maestrodealmas.jpg",
+                description: "El líder del Soul Sanctum, obsesionado con la inmortalidad y el poder del SOUL.",
+                expandedContent: "Este jefe es una prueba de control de movimiento. Al ser derrotado, desbloquea el Desolate Dive, esencial para la progresión en City of Tears.",
+                tags: ["jefe", "magia", "obligatorio", "soul"],
+                isBoss: true
+            },
+            {
+                id: 15,
+                title: "Broken Vessel",
+                category: "personajes",
+                icon: "🦠",
+                image: "images/familiarperdidolt.jpg",
+                description: "Un recipiente fallido, reanimado por la Infección y custodiando un objeto clave.",
+                expandedContent: "Se encuentra en Ancient Basin. Es un jefe rápido con proyectiles de infección. Al ser derrotado, el Knight obtiene la habilidad Monarch Wings (doble salto).",
+                tags: ["jefe", "recipiente", "infección", "doblesalto"],
+                isBoss: true
+            },
+            {
+                id: 16,
+                title: "The Hollow Knight",
+                category: "personajes",
+                icon: "🖤",
+                image: "images/vasija-pura.jpg",
+                description: "El Recipiente destinado a sellar la Infección. El jefe final de la ruta principal.",
+                expandedContent: "The Hollow Knight es un recipiente imperfecto que sufre durante la batalla. Es una figura trágica y el punto central de la historia del Pale King.",
+                tags: ["jefe", "final", "historia", "recipiente"],
+                isBoss: true
+            },
+            {
+                id: 17,
+                title: "The Radiance",
+                category: "personajes",
+                icon: "☀️",
+                image: "images/absolutdestello.jpg",
+                description: "La fuente de la Infección y el verdadero jefe final (secreto).",
+                expandedContent: "Una deidad de luz y pesadilla, solo accesible a través del final 'Dream No More'. Es un desafío de plataformas y esquiva intensa de múltiples fases.",
+                tags: ["jefe", "secreto", "dios", "final", "onírico"],
+                isBoss: true
+            },
+            {
+                id: 18,
+                title: "Traitor Lord",
+                category: "personajes",
+                icon: "🔪",
+                image: "images/senortraidor.webp",
+                description: "El líder de los Mantis traidores. Una pelea rápida que se hace con ayuda de Hornet.",
+                expandedContent: "Se encuentra en Deepnest. El Traitor Lord es un desafío de reflejos puro. Sus ataques de onda de choque y velocidad obligan al jugador a dominar la habilidad Shadow Dash.",
+                tags: ["jefe", "fuerza", "traidor"],
+                isBoss: true
+            },
+            {
+                id: 19,
+                title: "Watcher Knights",
+                category: "personajes",
+                icon: "🛡️",
+                image: "images/watchernigtk.png",
+                description: "Seis caballeros centinelas que custodian al Vigilante de la Máscara.",
+                expandedContent: "Una de las peleas más difíciles en la mitad del juego, obligando al Knight a luchar contra dos caballeros a la vez y, al final, contra seis en total (aunque solo hay dos o tres activos a la vez).",
+                tags: ["jefes", "múltiple", "obligatorio", "caballeros"],
+                isBoss: true
+            },
+            {
+                id: 20,
+                title: "Uumuu",
+                category: "personajes",
+                icon: "⚡",
+                image: "images/Uumuu.avif",
+                description: "Una medusa gigante que protege a la Maestra del Sueño Monomon en Fog Canyon.",
+                expandedContent: "Uumuu requiere la ayuda de Quirrel, ya que solo puede ser dañada después de que Quirrel la golpea. Es una pelea de puzzle y coordinación en un ambiente inundado.",
+                tags: ["jefe", "puzzle", "monomon", "medusa"],
+                isBoss: true
+            },
+            {
+                id: 21,
+                title: "The Collector",
+                category: "personajes",
+                icon: "🧳",
+                image: "images/the-collector.jpg",
+                description: "Una criatura espeluznante que guarda a los bebés Grubs en el Foso de los Grubs.",
+                expandedContent: "Un jefe único que lanza enemigos a la arena. La clave es matarlos rápidamente y concentrar el daño en el Collector. Es totalmente opcional pero recompensa la búsqueda de Grubs.",
+                tags: ["jefe", "opcional", "coleccionista"],
+                isBoss: true
+            },
+            {
+                id: 22,
+                title: "Dung Defender",
+                category: "personajes",
+                icon: "💩",
+                image: "images/DUNGDEFENDERt.jpg",
+                description: "Un noble y divertido caballero que protege el sistema de alcantarillado.",
+                expandedContent: "Un jefe divertido con patrones predecibles que lanza bolas de excremento rodantes. Derrotarlo no solo es necesario para la progresión, sino que también inicia una gran subtrama de lore.",
+                tags: ["jefe", "noble", "alcantarilla"],
+                isBoss: true
+            },
+            {
+                id: 23,
+                title: "Gruz Mother",
+                category: "personajes",
+                icon: "🦟",
+                image: "images/cruz mothr.jpg",
+                description: "La madre de las Gruz que bloquea un camino clave en Forgotten Crossroads.",
+                expandedContent: "Es el primer jefe obligatorio del juego (o uno de los primeros). Su principal peligro es su tamaño y los Gruz pequeños que libera al morir, lo que puede abrumar a los nuevos jugadores.",
+                tags: ["jefe", "básico", "obligatorio"],
+                isBoss: true
+            }
+        ];
+
+        // Variables globales
+        let filteredData = [...gameData];
+        let currentFilter = 'all';
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            displayContent(gameData);
+            setupEventListeners();
+        });
+
+        // Crear partículas flotantes
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Mostrar contenido - ¡MODIFICADO PARA USAR LA ETIQUETA <img>!
+        function displayContent(data) {
+            const contentGrid = document.getElementById('contentGrid');
+            const noResults = document.getElementById('noResults');
+
+            if (data.length === 0) {
+                contentGrid.innerHTML = '';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            contentGrid.innerHTML = data.map(item => `
+                <div class="content-card" data-id="${item.id}">
+                    <div class="card-header">
+                        <div class="card-icon">${item.icon}</div>
+                        <div>
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-category">${item.category}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-image-container">
+                        <img src="${item.image}" alt="${item.title}" class="card-image-actual">
+                    </div>
+                    <div class="card-content">${item.description}</div>
+                    <div class="expanded-content" id="expanded-${item.id}">
+                        <p><strong>Detalles completos:</strong></p>
+                        <p>${item.expandedContent}</p>
+                        <p><strong>Tags:</strong> ${item.tags.map(tag => `<span style="background: rgba(74, 144, 226, 0.2); padding: 0.2rem 0.5rem; border-radius: 5px; margin: 0.2rem;">${tag}</span>`).join(' ')}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Agregar event listeners para las cartas
+            document.querySelectorAll('.content-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const cardId = this.getAttribute('data-id');
+                    const expandedContent = document.getElementById(`expanded-${cardId}`);
+                    
+                    // Cerrar otros contenidos expandidos
+                    document.querySelectorAll('.expanded-content').forEach(content => {
+                        if (content.id !== `expanded-${cardId}`) {
+                            content.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle del contenido actual
+                    expandedContent.classList.toggle('active');
+                });
+            });
+            
+            // Reaplicar animaciones a las nuevas cartas después de la actualización
+            addAdvancedAnimations();
+            updateFavoriteButtons();
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Búsqueda en tiempo real
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filterAndDisplay(searchTerm, currentFilter);
+            });
+
+            // Filtro por categoría
+            categoryFilter.addEventListener('change', function() {
+                currentFilter = this.value;
+                const searchTerm = searchInput.value.toLowerCase();
+                filterAndDisplay(searchTerm, currentFilter);
+            });
+
+            // Navegación
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    
+                    // Actualizar navegación activa
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Actualizar filtro
+                    currentFilter = section;
+                    categoryFilter.value = section;
+                    const searchTerm = searchInput.value.toLowerCase();
+                    filterAndDisplay(searchTerm, currentFilter);
+                });
+            });
+
+            // Efecto de scroll suave para navegación
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    nav.style.background = 'rgba(0,0,0,0.95)';
+                    nav.style.backdropFilter = 'blur(10px)';
+                } else {
+                    nav.style.background = 'rgba(0,0,0,0.8)';
+                    nav.style.backdropFilter = 'none';
+                }
+            });
+        }
+
+        // Filtrar y mostrar contenido - ¡LÓGICA MODIFICADA PARA EL FILTRO 'JEFES'!
+        function filterAndDisplay(searchTerm, category) {
+            let filtered = [...gameData];
+
+            // Filtrar por categoría
+            if (category !== 'all') {
+                if (category === 'jefes') {
+                    // Muestra solo los elementos donde isBoss es true
+                    filtered = filtered.filter(item => item.isBoss === true);
+                } else {
+                    // Comportamiento de filtro normal
+                    filtered = filtered.filter(item => item.category === category);
+                }
+            }
+
+            // Filtrar por término de búsqueda
+            if (searchTerm) {
+                filtered = filtered.filter(item => {
+                    return item.title.toLowerCase().includes(searchTerm) ||
+                           item.description.toLowerCase().includes(searchTerm) ||
+                           item.expandedContent.toLowerCase().includes(searchTerm) ||
+                           item.tags.some(tag => tag.toLowerCase().includes(searchTerm));
+                });
+            }
+
+            filteredData = filtered;
+            displayContent(filtered);
+        }
+
+        // Función para simular operaciones Node.js backend (Mantenido por el resto del script)
+        function simulateNodeJSBackend() {
+            const dbConnection = { connected: true, database: 'hollowknight_db', collection: 'game_content', documents: gameData.length };
+            return {
+                server: 'Node.js Express',
+                port: 3000,
+                database: dbConnection,
+                endpoints: ['GET /api/characters', 'GET /api/areas', 'GET /api/items', 'GET /api/lore', 'GET /api/search/:term']
+            };
+        }
+
+        // Animaciones adicionales para mejorar la experiencia
+        function addAdvancedAnimations() {
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const header = document.querySelector('header');
+                header.style.transform = `translateY(${scrolled * 0.5}px)`;
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            setTimeout(() => {
+                document.querySelectorAll('.content-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(50px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            }, 100);
+        }
+
+        // Función para exportar datos (simula funcionalidad de backend)
+        function exportGameData(format = 'json') {
+            console.log(`📤 Exportando datos en formato ${format}...`);
+            
+            if (format === 'json') {
+                const dataStr = JSON.stringify(filteredData, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'hollow_knight_data.json';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // Función para generar estadísticas dinámicas
+        function updateDynamicStats() {
+            const categories = {
+                personajes: gameData.filter(item => item.category === 'personajes').length,
+                areas: gameData.filter(item => item.category === 'areas').length,
+                objetos: gameData.filter(item => item.category === 'objetos').length,
+                lore: gameData.filter(item => item.category === 'lore').length,
+                jefes: gameData.filter(item => item.isBoss === true).length
+            };
+
+            const statNumbers = document.querySelectorAll('.stat-number');
+            // La estadística de Jefes Únicos (índice 0) se actualiza con la cuenta real de jefes definidos
+            statNumbers[0].textContent = categories.jefes; 
+            statNumbers[1].textContent = categories.areas;
+            statNumbers[2].textContent = '240'; 
+            statNumbers[3].textContent = categories.objetos + categories.lore;
+        }
+
+        // Sistema de favoritos (usando localStorage simulado con variables)
+        let favoriteItems = [];
+
+        function toggleFavorite(itemId) {
+            const index = favoriteItems.indexOf(itemId);
+            if (index > -1) {
+                favoriteItems.splice(index, 1);
+            } else {
+                favoriteItems.push(itemId);
+            }
+            updateFavoriteButtons();
+        }
+
+        function updateFavoriteButtons() {
+            document.querySelectorAll('.content-card').forEach(card => {
+                const cardId = parseInt(card.getAttribute('data-id'));
+                const isFavorite = favoriteItems.includes(cardId);
+                
+                // Agregar indicador visual de favorito
+                const favoriteIndicator = card.querySelector('.favorite-indicator') || 
+                    (() => {
+                        const indicator = document.createElement('div');
+                        indicator.className = 'favorite-indicator';
+                        indicator.style.cssText = `
+                            position: absolute;
+                            top: 1rem;
+                            right: 1rem;
+                            font-size: 1.5rem;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                            z-index: 10;
+                        `;
+                        indicator.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            toggleFavorite(cardId);
+                        });
+                        card.style.position = 'relative';
+                        card.appendChild(indicator);
+                        return indicator;
+                    })();
+                
+                favoriteIndicator.textContent = isFavorite ? '⭐' : '☆';
+                favoriteIndicator.style.color = isFavorite ? '#ffd700' : '#666';
+            });
+        }
+
+        // Inicializar funcionalidades adicionales
+        setTimeout(() => {
+            addAdvancedAnimations();
+            updateDynamicStats();
+            updateFavoriteButtons();
+            
+            // Simular conexión backend
+            const backendInfo = simulateNodeJSBackend();
+            console.log('🎮 Sistema Hollow Knight iniciado:', backendInfo);
+            
+            // Agregar botón de exportación
+            const exportButton = document.createElement('button');
+            exportButton.textContent = '📥 Exportar Datos';
+            exportButton.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: linear-gradient(135deg, #4a90e2, #74b9ff);
+                color: white;
+                border: none;
+                padding: 1rem;
+                border-radius: 50px;
+                cursor: pointer;
+                font-size: 1rem;
+                box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+                transition: all 0.3s ease;
+                z-index: 1000;
+            `;
+            
+            exportButton.addEventListener('click', () => exportGameData());
+            exportButton.addEventListener('mouseenter', () => {
+                exportButton.style.transform = 'scale(1.1)';
+                exportButton.style.boxShadow = '0 8px 25px rgba(74, 144, 226, 0.6)';
+            });
+            exportButton.addEventListener('mouseleave', () => {
+                exportButton.style.transform = 'scale(1)';
+                exportButton.style.boxShadow = '0 5px 15px rgba(74, 144, 226, 0.4)';
+            });
+            
+            document.body.appendChild(exportButton);
+        }, 500);
+
+        // Easter eggs y funciones especiales
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.code);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                activateSecretMode();
+                konamiCode = [];
+            }
+        });
+
+        function activateSecretMode() {
+            document.body.style.filter = 'invert(1) hue-rotate(180deg)';
+            const secretMessage = document.createElement('div');
+            secretMessage.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0,0,0,0.9);
+                color: #4a90e2;
+                padding: 2rem;
+                border-radius: 15px;
+                text-align: center;
+                font-size: 1.5rem;
+                z-index: 10000;
+                border: 2px solid #4a90e2;
+                box-shadow: 0 0 30px rgba(74, 144, 226, 0.5);
+            `;
+            secretMessage.innerHTML = `
+                <p>🌟 ¡Has desbloqueado el Modo Void! 🌟</p>
+                <p style="margin-top: 1rem; font-size: 1rem;">Los secretos más profundos de Hallownest se revelan...</p>
+                <button onclick="this.parentElement.remove(); document.body.style.filter = 'none';" 
+                        style="margin-top: 1rem; padding: 0.5rem 1rem; background: #4a90e2; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Cerrar
+                </button>
+            `;
+            document.body.appendChild(secretMessage);
+        }
+
+        console.log('🎮 Hollow Knight Interactive Guide cargada completamente');
+        console.log('💡 Tip: Usa el código Konami (↑↑↓↓←→←→BA) para desbloquear el modo secreto');
+    </script>
+</body>
+</html>
